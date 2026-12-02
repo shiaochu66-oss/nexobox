@@ -1,0 +1,1452 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NexoBox — Private All-in-One Digital Toolkit</title>
+  <meta name="description" content="Comprime imágenes en lote, limpia textos, formatea JSON, genera contraseñas seguras y enlaces WhatsApp/UTM sin subir archivos a la nube. 100% privado." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://nexobox.win/" />
+  <link rel="alternate" hreflang="es" href="https://nexobox.win/?lang=es" />
+  <link rel="alternate" hreflang="en" href="https://nexobox.win/?lang=en" />
+  <link rel="alternate" hreflang="x-default" href="https://nexobox.win/" />
+
+  <!-- OpenGraph / Redes Sociales -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="NexoBox" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:url" content="https://nexobox.win/" />
+  <meta property="og:title" content="NexoBox — Tu Taller Digital 100% Privado" />
+  <meta property="og:description" content="Herramientas diarias ultrarrápidas en tu navegador. Cero registros, cero subida de archivos." />
+  <meta property="og:image" content="https://nexobox.win/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="NexoBox — Tu Taller Digital 100% Privado" />
+  <meta name="twitter:description" content="Comprime imágenes, limpia textos, formatea JSON y genera claves seguras localmente." />
+  <meta name="twitter:image" content="https://nexobox.win/og-image.png" />
+  <meta name="theme-color" content="#6366f1" />
+
+  <!-- PWA & Favicons (iOS + Android + Desktop) -->
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="NexoBox" />
+
+  <!-- SEO Estructurado -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "NexoBox",
+    "url": "https://nexobox.win/",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "All",
+    "inLanguage": ["es", "en"],
+    "browserRequirements": "Requires JavaScript. Requires HTML5 Canvas.",
+    "description": "Suite digital privada 100% local: compresor de imágenes por lotes, estudio de texto/JSON, generador de contraseñas, enlaces WhatsApp/UTM y modo enfoque.",
+    "offers": [
+      {
+        "@type": "Offer",
+        "name": "Free",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      {
+        "@type": "Offer",
+        "name": "NexoBox PRO",
+        "price": "4.99",
+        "priceCurrency": "USD"
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #09090b;
+      --surface: #121216;
+      --surface-hover: #1a1a21;
+      --border: #272730;
+      --text: #f4f4f5;
+      --text-muted: #a1a1aa;
+      --primary: #6366f1;
+      --primary-hover: #4f46e5;
+      --accent: #10b981;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+      --radius: 14px;
+      --font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font);
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea { font-family: inherit; }
+
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(9, 9, 11, 0.88);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      padding: 0.85rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      font-weight: 700;
+      font-size: 1.18rem;
+      letter-spacing: -0.02em;
+    }
+
+    .logo-icon {
+      width: 34px;
+      height: 34px;
+      background: linear-gradient(135deg, var(--primary), #a855f7);
+      border-radius: 9px;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      color: white;
+      box-shadow: 0 0 20px rgba(99, 102, 241, 0.35);
+    }
+
+    .privacy-pill {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.76rem;
+      color: var(--accent);
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      padding: 0.28rem 0.7rem;
+      border-radius: 999px;
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      background: var(--accent);
+      border-radius: 50%;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.3); }
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 0.52rem 0.95rem;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.42rem;
+      text-decoration: none;
+    }
+
+    .btn:hover:not(:disabled) { background: var(--surface-hover); border-color: #3f3f4e; }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn:focus-visible, .nav-btn:focus-visible, .dropzone:focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+    .btn-primary { background: var(--primary); border-color: var(--primary); color: white; }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+
+    .btn-pro {
+      background: linear-gradient(135deg, #f59e0b, #ea580c);
+      border: none;
+      color: white;
+      font-weight: 600;
+    }
+    .btn-pro.active-pro {
+      background: linear-gradient(135deg, #10b981, #059669);
+    }
+
+    .container {
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 1.75rem 1.25rem;
+      flex: 1;
+      display: grid;
+      grid-template-columns: 245px 1fr;
+      gap: 1.5rem;
+    }
+
+    aside { display: flex; flex-direction: column; gap: 0.45rem; }
+
+    .tablist {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .nav-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text-muted);
+      padding: 0.5rem 0.75rem 0.25rem;
+      font-weight: 600;
+    }
+
+    .nav-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-muted);
+      padding: 0.75rem 0.9rem;
+      border-radius: 11px;
+      cursor: pointer;
+      font-size: 0.91rem;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      transition: all 0.15s ease;
+    }
+
+    .nav-btn:hover { background: var(--surface); color: var(--text); }
+    .nav-btn.active {
+      background: rgba(99, 102, 241, 0.14);
+      border-color: rgba(99, 102, 241, 0.35);
+      color: #a5b4fc;
+      font-weight: 600;
+    }
+
+    .sponsor-box {
+      margin-top: auto;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 1rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    .sponsor-box strong { color: var(--text); display: block; margin-bottom: 0.25rem; }
+
+    @media (max-width: 850px) {
+      .container { grid-template-columns: 1fr; padding: 1rem; gap: 1rem; }
+      .privacy-pill { font-size: 0.7rem; padding: 0.2rem 0.55rem; }
+      .privacy-pill-text { display: none; }
+      .tablist {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 0.45rem;
+      }
+      .sponsor-box { margin-top: 0.4rem; }
+    }
+
+    main { min-width: 0; }
+
+    .panel {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      animation: fadeIn 0.2s ease;
+    }
+    .panel.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .panel-header {
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 1rem;
+    }
+    .panel-header h1 { font-size: 1.42rem; font-weight: 700; margin-bottom: 0.25rem; }
+    .panel-header p { color: var(--text-muted); font-size: 0.92rem; }
+
+    textarea, input[type="text"], input[type="url"], input[type="password"], select {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.72rem 0.9rem;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+    textarea:focus, input:focus, select:focus { border-color: var(--primary); }
+
+    label {
+      display: block;
+      font-size: 0.83rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-bottom: 0.4rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1rem;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 0.85rem;
+    }
+
+    .dropzone {
+      border: 2px dashed #3f3f4e;
+      border-radius: var(--radius);
+      padding: 2.2rem 1.5rem;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      background: rgba(255, 255, 255, 0.01);
+      margin-bottom: 1.25rem;
+    }
+    .dropzone:hover, .dropzone.dragover {
+      border-color: var(--primary);
+      background: rgba(99, 102, 241, 0.06);
+    }
+
+    .hint-text { font-size: 0.78rem; color: var(--warning); margin-top: 0.35rem; display: none; }
+
+    .batch-actions {
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1.25rem;
+      padding: 0.85rem 1rem;
+      background: rgba(99, 102, 241, 0.08);
+      border: 1px solid rgba(99, 102, 241, 0.25);
+      border-radius: 10px;
+    }
+
+    .img-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-top: 1.25rem;
+    }
+
+    .img-card {
+      padding: 1.15rem;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .img-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .stats-bar { display: flex; flex-wrap: wrap; gap: 0.65rem; margin: 0.85rem 0; }
+
+    .stat-badge {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 0.4rem 0.8rem;
+      border-radius: 8px;
+      font-size: 0.82rem;
+    }
+    .stat-badge.success {
+      border-color: rgba(16, 185, 129, 0.4);
+      color: var(--accent);
+      background: rgba(16, 185, 129, 0.08);
+    }
+    .stat-badge.warn {
+      border-color: rgba(245, 158, 11, 0.4);
+      color: var(--warning);
+      background: rgba(245, 158, 11, 0.08);
+    }
+
+    .preview-img {
+      max-width: 100%;
+      max-height: 240px;
+      border-radius: 8px;
+      display: block;
+      margin: 0.75rem auto;
+      object-fit: contain;
+    }
+
+    .chip-group { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0; }
+
+    .pw-display {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 1.12rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      word-break: break-all;
+      margin-bottom: 0.65rem;
+    }
+
+    .timer-display {
+      font-size: clamp(3rem, 12vw, 4.5rem);
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      text-align: center;
+      letter-spacing: -0.03em;
+      margin: 0.75rem 0;
+      background: linear-gradient(to right, #fff, #a5b4fc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .center-controls {
+      display: flex;
+      justify-content: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      place-items: center;
+      z-index: 100;
+      padding: 1rem;
+    }
+    .modal-backdrop.open { display: grid; }
+
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      max-width: 490px;
+      width: 100%;
+      padding: 1.85rem;
+      position: relative;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .modal-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1rem;
+    }
+    .modal-close:hover { color: var(--text); background: var(--surface-hover); }
+
+    .modal ul {
+      list-style: none;
+      margin: 1.1rem 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      font-size: 0.9rem;
+    }
+    .modal li::before { content: "✓ "; color: var(--accent); font-weight: bold; }
+
+    .license-box {
+      margin-top: 1.25rem;
+      padding-top: 1.1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    #toast {
+      position: fixed;
+      bottom: 1.5rem;
+      right: 1.5rem;
+      max-width: calc(100vw - 2rem);
+      background: var(--text);
+      color: var(--bg);
+      padding: 0.7rem 1.2rem;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.87rem;
+      opacity: 0;
+      transform: translateY(15px);
+      transition: all 0.25s;
+      pointer-events: none;
+      z-index: 200;
+    }
+    #toast.show { opacity: 1; transform: translateY(0); }
+
+    footer {
+      text-align: center;
+      padding: 1.25rem;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+    .footer-links {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .footer-links button {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+    .footer-links button:hover { color: var(--text); }
+  </style>
+</head>
+<body>
+
+  <noscript>
+    <div style="padding:1rem; background:#7f1d1d; color:#fff; text-align:center;">
+      NexoBox requiere JavaScript activado para procesar archivos localmente en tu navegador.
+    </div>
+  </noscript>
+
+  <header>
+    <div class="brand">
+      <div class="logo-icon" aria-hidden="true">N</div>
+      <span>NexoBox</span>
+      <span class="privacy-pill" title="Zero cloud uploads">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <span>100% <span class="privacy-pill-text" data-i18n="privacy_badge">Privado · Procesamiento Local</span></span>
+      </span>
+    </div>
+    <div class="header-actions">
+      <button type="button" class="btn" id="langToggle">🌐 EN</button>
+      <button type="button" class="btn" id="installPwaBtn" style="display:none;">📲 <span data-i18n="install_app">Instalar App</span></button>
+      <button type="button" class="btn btn-pro" id="proHeaderBtn"><span id="proHeaderIcon" aria-hidden="true">⚡</span> <span id="proHeaderText" data-i18n="go_pro">Pasarse a PRO</span></button>
+    </div>
+  </header>
+
+  <div class="container">
+    <aside id="toolsSidebar" aria-label="Herramientas">
+      <div class="nav-label" data-i18n="nav_tools">Herramientas</div>
+      <div class="tablist" role="tablist" aria-orientation="vertical">
+        <button type="button" role="tab" aria-selected="true" aria-controls="image-tool" class="nav-btn active" data-tab="image-tool">🖼️ <span data-i18n="tab_img">Optimizador de Imagen</span></button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="text-tool" class="nav-btn" data-tab="text-tool">📝 <span data-i18n="tab_text">Estudio de Texto & JSON</span></button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="security-tool" class="nav-btn" data-tab="security-tool">🔐 <span data-i18n="tab_sec">Seguridad & Enlaces</span></button>
+        <button type="button" role="tab" aria-selected="false" aria-controls="focus-tool" class="nav-btn" data-tab="focus-tool">⏱️ <span data-i18n="tab_focus">Enfoque & Notas</span></button>
+      </div>
+
+      <div class="sponsor-box" id="sponsorBox">
+        <strong data-i18n="sponsor_title">Espacio Patrocinado Ético</strong>
+        <span data-i18n="sponsor_desc">Visible solo en el plan gratuito. Cero rastreadores ni pop-ups invasivos.</span>
+      </div>
+    </aside>
+
+    <main>
+      <!-- PANEL 1: IMAGE OPTIMIZER -->
+      <section id="image-tool" role="tabpanel" class="panel active">
+        <div class="panel-header">
+          <h1 data-i18n="img_title">Optimizador y Conversor de Imágenes</h1>
+          <p data-i18n="img_sub">Comprime hasta un 85%, convierte a WebP y elimina metadatos GPS/EXIF sin subir archivos a la nube.</p>
+        </div>
+
+        <div class="dropzone" id="dropzone" role="button" tabindex="0" aria-label="Subir imágenes">
+          <p style="font-size: 1.05rem; font-weight: 600; margin-bottom: 0.35rem;" data-i18n="img_drop_main">Haz clic, arrastra o pega (Ctrl+V) una imagen aquí</p>
+          <p style="font-size: 0.84rem; color: var(--text-muted);" id="batchHint" data-i18n="img_drop_sub">Gratis: 1 imagen a la vez · PRO: Lotes ilimitados en ZIP</p>
+          <input type="file" id="imgInput" accept="image/*" multiple hidden />
+        </div>
+
+        <div class="grid-2">
+          <div>
+            <label for="imgFormat" data-i18n="img_fmt_lbl">Formato de salida</label>
+            <select id="imgFormat">
+              <option value="image/webp" data-i18n="opt_webp">WebP (Más ligero para web)</option>
+              <option value="image/jpeg" data-i18n="opt_jpeg">JPEG (Universal)</option>
+              <option value="image/png" data-i18n="opt_png">PNG (Sin pérdida / Transparencia)</option>
+            </select>
+          </div>
+          <div>
+            <label for="imgWidth" data-i18n="img_w_lbl">Ancho máximo</label>
+            <select id="imgWidth">
+              <option value="0" data-i18n="opt_orig">Mantener tamaño original</option>
+              <option value="1920" data-i18n="opt_1920">1920 px (Full HD)</option>
+              <option value="1280" data-i18n="opt_1280">1280 px (Web / Blog)</option>
+              <option value="800" data-i18n="opt_800">800 px (Redes sociales)</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="margin-top: 1rem;">
+          <label for="imgQuality"><span data-i18n="img_q_lbl">Calidad de compresión:</span> <span id="qualityVal">80%</span></label>
+          <input type="range" id="imgQuality" min="10" max="100" value="80" style="width: 100%; accent-color: var(--primary);" />
+          <p class="hint-text" id="pngQualityHint" data-i18n="png_hint">Nota: PNG es un formato sin pérdida; usa WebP o JPEG para reducir peso con el deslizador.</p>
+        </div>
+
+        <div class="batch-actions" id="batchActions">
+          <span style="font-size:0.88rem; font-weight:600;" id="batchCountLabel"></span>
+          <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+            <button type="button" class="btn" id="clearImgsBtn" data-i18n="btn_clear">🗑️ Limpiar</button>
+            <button type="button" class="btn btn-primary" id="downloadAllBtn">📦 <span data-i18n="btn_dl_zip">Descargar ZIP</span></button>
+          </div>
+        </div>
+
+        <div class="img-list" id="imgList"></div>
+      </section>
+
+      <!-- PANEL 2: TEXT & DATA LAB -->
+      <section id="text-tool" role="tabpanel" class="panel">
+        <div class="panel-header">
+          <h1 data-i18n="txt_title">Estudio de Texto, Limpieza y Datos</h1>
+          <p data-i18n="txt_sub">Limpia textos copiados, extrae correos/URLs o formatea JSON al instante.</p>
+        </div>
+
+        <textarea id="textInput" rows="9" spellcheck="false" data-i18n-placeholder="txt_ph" placeholder="Pega aquí cualquier texto, artículo, lista desordenada o código JSON..."></textarea>
+
+        <div class="stats-bar">
+          <span class="stat-badge"><span data-i18n="stat_words">Palabras:</span> <strong id="statWords">0</strong></span>
+          <span class="stat-badge"><span data-i18n="stat_chars">Caracteres:</span> <strong id="statChars">0</strong></span>
+          <span class="stat-badge"><span data-i18n="stat_read">Lectura:</span> <strong id="statRead">0 min</strong></span>
+        </div>
+
+        <div class="chip-group">
+          <button type="button" class="btn" onclick="transformText('clean')">✨ <span data-i18n="btn_clean">Limpiar espacios</span></button>
+          <button type="button" class="btn" onclick="transformText('dedupe')">🧹 <span data-i18n="btn_dedupe">Sin duplicados</span></button>
+          <button type="button" class="btn" onclick="transformText('upper')">AA <span data-i18n="btn_upper">MAYÚSCULAS</span></button>
+          <button type="button" class="btn" onclick="transformText('lower')">aa <span data-i18n="btn_lower">minúsculas</span></button>
+          <button type="button" class="btn" onclick="transformText('slug')">🔗 URL Slug</button>
+          <button type="button" class="btn" onclick="transformText('emails')">📧 <span data-i18n="btn_emails">Extraer Emails</span></button>
+          <button type="button" class="btn" onclick="transformText('urls')">🌐 <span data-i18n="btn_urls">Extraer Enlaces</span></button>
+          <button type="button" class="btn" onclick="transformText('json')">{ } JSON</button>
+          <button type="button" class="btn" onclick="transformText('clear')">🗑️ <span data-i18n="btn_clear_txt">Vaciar</span></button>
+          <button type="button" class="btn" id="undoTextBtn" onclick="undoText()" style="display:none;">↩️ <span data-i18n="btn_undo">Deshacer</span></button>
+          <button type="button" class="btn btn-primary" onclick="copyElementValue('textInput')">📋 <span data-i18n="btn_copy">Copiar</span></button>
+        </div>
+      </section>
+
+      <!-- PANEL 3: SECURITY & MARKETING LINKS -->
+      <section id="security-tool" role="tabpanel" class="panel">
+        <div class="panel-header">
+          <h1 data-i18n="sec_title">Bóveda de Contraseñas y Enlaces de Venta</h1>
+          <p data-i18n="sec_sub">Claves criptográficas seguras, enlaces directos de WhatsApp y parámetros UTM para campañas.</p>
+        </div>
+
+        <h3 style="margin-bottom: 0.75rem; font-size: 1.03rem;" data-i18n="pw_h">1. Generador de Contraseñas</h3>
+        <div class="pw-display">
+          <span id="pwOutput">--</span>
+          <button type="button" class="btn btn-primary" onclick="copyText(document.getElementById('pwOutput').textContent)" data-i18n="btn_copy">Copiar</button>
+        </div>
+        <div class="stats-bar" style="margin-top:0; margin-bottom:1rem;">
+          <span class="stat-badge success" id="pwStrengthBadge">--</span>
+        </div>
+        <div class="grid-2" style="align-items: center; margin-bottom: 1.5rem;">
+          <div>
+            <label for="pwLength"><span data-i18n="pw_len">Longitud:</span> <span id="pwLenVal">18</span></label>
+            <input type="range" id="pwLength" min="8" max="48" value="18" style="width:100%; accent-color: var(--primary);" oninput="generatePassword()" />
+          </div>
+          <div style="display: flex; gap: 1rem; flex-wrap: wrap; align-items: center;">
+            <label style="display:flex; gap:0.4rem; align-items:center; cursor:pointer; margin:0;">
+              <input type="checkbox" id="pwSymbols" checked onchange="generatePassword()" /> <span data-i18n="pw_sym">Símbolos (!@#$)</span>
+            </label>
+            <label style="display:flex; gap:0.4rem; align-items:center; cursor:pointer; margin:0;">
+              <input type="checkbox" id="pwNoAmbig" onchange="generatePassword()" /> <span data-i18n="pw_amb">Sin ambiguos (0O1l)</span>
+            </label>
+            <button type="button" class="btn" onclick="generatePassword()">🔄 <span data-i18n="pw_new">Generar otra</span></button>
+          </div>
+        </div>
+
+        <hr style="border: none; border-top: 1px solid var(--border); margin: 1.5rem 0;" />
+
+        <h3 style="margin-bottom: 0.75rem; font-size: 1.03rem;" data-i18n="wa_h">2. Generador de Enlaces Directos de WhatsApp</h3>
+        <div class="grid-2">
+          <div>
+            <label for="waPhone" data-i18n="wa_phone_lbl">Número con código de país (sin +)</label>
+            <input type="text" id="waPhone" inputmode="numeric" autocomplete="off" placeholder="59170000000" oninput="buildWaLink()" />
+          </div>
+          <div>
+            <label for="waMsg" data-i18n="wa_msg_lbl">Mensaje automático</label>
+            <input type="text" id="waMsg" data-i18n-placeholder="wa_msg_ph" placeholder="Hola, quiero más información..." oninput="buildWaLink()" />
+          </div>
+        </div>
+        <div style="margin-top: 0.85rem;">
+          <label for="waResult" data-i18n="wa_res_lbl">Tu enlace listo para redes o web:</label>
+          <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+            <input type="text" id="waResult" readonly spellcheck="false" placeholder="https://wa.me/..." style="flex:1; min-width: 220px;" />
+            <button type="button" class="btn btn-primary" onclick="copyElementValue('waResult')" data-i18n="btn_copy">Copiar</button>
+            <a class="btn" id="waTestLink" href="#" target="_blank" rel="noopener noreferrer" style="display:none;" data-i18n="wa_test">↗️ Probar</a>
+          </div>
+        </div>
+
+        <hr style="border: none; border-top: 1px solid var(--border); margin: 1.5rem 0;" />
+
+        <h3 style="margin-bottom: 0.75rem; font-size: 1.03rem;" data-i18n="utm_h">3. Constructor de Enlaces UTM para Campañas</h3>
+        <div style="margin-bottom: 0.85rem;">
+          <label for="utmUrl" data-i18n="utm_url_lbl">URL de destino</label>
+          <input type="url" id="utmUrl" spellcheck="false" placeholder="https://nexobox.win/" oninput="buildUtmLink()" />
+        </div>
+        <div class="grid-3">
+          <div>
+            <label for="utmSource">utm_source</label>
+            <input type="text" id="utmSource" spellcheck="false" placeholder="instagram" oninput="buildUtmLink()" />
+          </div>
+          <div>
+            <label for="utmMedium">utm_medium</label>
+            <input type="text" id="utmMedium" spellcheck="false" placeholder="social / cpc" oninput="buildUtmLink()" />
+          </div>
+          <div>
+            <label for="utmCampaign">utm_campaign</label>
+            <input type="text" id="utmCampaign" spellcheck="false" placeholder="lanzamiento_2026" oninput="buildUtmLink()" />
+          </div>
+        </div>
+        <div style="margin-top: 0.85rem;">
+          <div style="display: flex; gap: 0.5rem; flex-wrap: wrap;">
+            <input type="text" id="utmResult" readonly spellcheck="false" placeholder="https://nexobox.win/?utm_source=..." style="flex:1; min-width: 220px;" />
+            <button type="button" class="btn btn-primary" onclick="copyElementValue('utmResult')" data-i18n="btn_copy">Copiar</button>
+            <a class="btn" id="utmTestLink" href="#" target="_blank" rel="noopener noreferrer" style="display:none;" data-i18n="wa_test">↗️ Probar</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- PANEL 4: FOCUS & NOTES -->
+      <section id="focus-tool" role="tabpanel" class="panel">
+        <div class="panel-header">
+          <h1 data-i18n="foc_title">Modo Enfoque y Bloc de Notas</h1>
+          <p data-i18n="foc_sub">Trabaja sin distracciones. Tus notas se guardan automáticamente en tu dispositivo.</p>
+        </div>
+
+        <div class="timer-display" id="timerDisplay">25:00</div>
+        <div class="center-controls">
+          <button type="button" class="btn btn-primary" id="startTimerBtn" onclick="toggleTimer()">▶ Iniciar</button>
+          <button type="button" class="btn" onclick="resetTimer(25)">25m</button>
+          <button type="button" class="btn" onclick="resetTimer(5)">5m</button>
+          <button type="button" class="btn" onclick="resetTimer(15)">15m</button>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.4rem;">
+          <label for="scratchpad" style="margin:0;" data-i18n="notes_lbl">Bloc de notas rápido</label>
+          <span id="saveIndicator" style="font-size:0.78rem; color:var(--accent);"></span>
+        </div>
+        <textarea id="scratchpad" rows="7" data-i18n-placeholder="notes_ph" placeholder="Escribe tus ideas o pendientes aquí..."></textarea>
+        <div style="margin-top: 0.75rem; display: flex; justify-content: flex-end; gap: 0.5rem;">
+          <button type="button" class="btn" onclick="clearNotes()">🗑️ <span data-i18n="btn_clear_txt">Vaciar</span></button>
+          <button type="button" class="btn" onclick="downloadNotes()">⬇️ <span data-i18n="notes_dl">Exportar .txt</span></button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL PRO + ACTIVACIÓN DE LICENCIA -->
+  <div class="modal-backdrop" id="proModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="proModalTitle">
+      <button type="button" class="modal-close" onclick="toggleModal(false)" aria-label="Close">✕</button>
+      <h2 id="proModalTitle" style="margin-bottom: 0.35rem;">⚡ NexoBox PRO</h2>
+      <p style="color: var(--text-muted); font-size: 0.89rem;" data-i18n="pro_sub">Desbloquea procesamiento por lotes en ZIP y elimina los espacios patrocinados.</p>
+      <ul>
+        <li data-i18n="pro_f1">Optimización de múltiples imágenes a la vez con descarga en .ZIP.</li>
+        <li data-i18n="pro_f2">Interfaz 100% limpia sin bloques patrocinados.</li>
+        <li data-i18n="pro_f3">Soporte prioritario y futuras herramientas locales.</li>
+      </ul>
+
+      <div id="proPurchaseActions" style="display: flex; gap: 0.65rem; margin-top: 1.2rem;">
+        <a id="polarCheckoutLink" href="https://polar.sh" target="_blank" rel="noopener noreferrer" class="btn btn-pro" style="flex: 1; justify-content: center;" data-i18n="pro_buy">Obtener Licencia ($4.99/mes)</a>
+        <button type="button" class="btn" onclick="toggleModal(false)" data-i18n="close">Cerrar</button>
+      </div>
+
+      <div class="license-box">
+        <div id="licenseInputGroup">
+          <label for="licenseInput" data-i18n="lic_lbl">¿Ya tienes una clave de licencia?</label>
+          <div style="display:flex; gap:0.5rem;">
+            <input type="text" id="licenseInput" autocomplete="off" spellcheck="false" placeholder="NEXOBOX-XXXX-XXXX-XXXX" onkeydown="if(event.key==='Enter') activateLicense()" />
+            <button type="button" class="btn btn-primary" id="activateLicBtn" onclick="activateLicense()" data-i18n="lic_btn">Activar</button>
+          </div>
+        </div>
+        <div id="proActiveBox" style="display:none;">
+          <p id="proActiveInfo" style="font-size:0.85rem; color:var(--accent); font-weight:600; margin-bottom:0.75rem;"></p>
+          <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+            <a id="polarPortalLink" href="https://polar.sh" target="_blank" rel="noopener noreferrer" class="btn" data-i18n="pro_portal">⚙️ Gestionar suscripción</a>
+            <button type="button" id="deactivateProBtn" class="btn" onclick="deactivateLicense()" data-i18n="lic_deact">Desactivar en este dispositivo</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL LEGAL -->
+  <div class="modal-backdrop" id="legalModal">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="legalModalTitle">
+      <button type="button" class="modal-close" onclick="closeLegalModal()" aria-label="Close">✕</button>
+      <h2 id="legalModalTitle" style="margin-bottom: 0.75rem;">Legal</h2>
+      <div id="legalModalBody" style="font-size:0.88rem; color:var(--text-muted); line-height:1.6;"></div>
+    </div>
+  </div>
+
+  <div id="toast" role="status" aria-live="polite">✓</div>
+
+  <footer>
+    <div>NexoBox (nexobox.win) · <span data-i18n="footer_txt">Atajos de teclado: presiona 1, 2, 3 o 4 para cambiar de herramienta.</span></div>
+    <div class="footer-links">
+      <button type="button" onclick="openLegal('privacy')" data-i18n="leg_priv">Política de Privacidad</button>
+      <button type="button" onclick="openLegal('terms')" data-i18n="leg_terms">Términos y Reembolsos</button>
+      <button type="button" onclick="openLegal('support')" data-i18n="leg_sup">Soporte</button>
+    </div>
+  </footer>
+
+  <script>
+    // --- CONFIGURACIÓN DE PRODUCCIÓN (nexobox.win) ---
+    const LICENSE_API_URL = 'https://api.nexobox.win';
+    // REEMPLAZA ESTAS 2 URLs CON TUS LINKS REALES DE POLAR.SH EN LA FASE 3:
+    const POLAR_CHECKOUT_URL = 'https://buy.polar.sh/REEMPLAZA_CON_TU_LINK';
+    const POLAR_PORTAL_URL = 'https://polar.sh/REEMPLAZA_CON_TU_ORG/portal';
+    const SUPPORT_EMAIL = 'soporte@nexobox.win';
+    const MAX_PRO_BATCH = 50;
+
+    document.getElementById('polarCheckoutLink').href = POLAR_CHECKOUT_URL;
+    document.getElementById('polarPortalLink').href = POLAR_PORTAL_URL;
+
+    // --- 1. UTILIDADES ---
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, (m) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    function triggerDownload(url, filename) {
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.style.display = 'none';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }
+
+    // --- 2. INTERNACIONALIZACIÓN (ES / EN) ---
+    const translations = {
+      es: {
+        doc_title: "NexoBox — Tu Taller Digital 100% Privado",
+        doc_desc: "Comprime imágenes en lote, limpia textos, formatea JSON, genera contraseñas seguras y enlaces WhatsApp/UTM sin subir archivos a la nube. 100% privado.",
+        privacy_badge: "Privado · Procesamiento Local",
+        install_app: "Instalar App",
+        go_pro: "Pasarse a PRO",
+        pro_active: "PRO Activo",
+        nav_tools: "Herramientas",
+        aria_tools: "Herramientas",
+        aria_upload: "Subir imágenes",
+        tab_img: "Optimizador de Imagen",
+        tab_text: "Estudio de Texto & JSON",
+        tab_sec: "Seguridad & Enlaces",
+        tab_focus: "Enfoque & Notas",
+        sponsor_title: "Espacio Patrocinado Ético",
+        sponsor_desc: "Visible solo en el plan gratuito. Cero rastreadores ni pop-ups invasivos.",
+        img_title: "Optimizador y Conversor de Imágenes",
+        img_sub: "Comprime hasta un 85%, convierte a WebP y elimina metadatos GPS/EXIF sin subir archivos a la nube.",
+        img_drop_main: "Haz clic, arrastra o pega (Ctrl+V) una imagen aquí",
+        img_drop_sub: "Gratis: 1 imagen a la vez · PRO: Lotes en ZIP",
+        img_drop_sub_pro: "👑 PRO Activo: Arrastra múltiples imágenes a la vez",
+        img_fmt_lbl: "Formato de salida",
+        opt_webp: "WebP (Más ligero para web)",
+        opt_jpeg: "JPEG (Universal)",
+        opt_png: "PNG (Sin pérdida / Transparencia)",
+        img_w_lbl: "Ancho máximo",
+        opt_orig: "Mantener tamaño original",
+        opt_1920: "1920 px (Full HD)",
+        opt_1280: "1280 px (Web / Blog)",
+        opt_800: "800 px (Redes sociales)",
+        img_q_lbl: "Calidad de compresión:",
+        png_hint: "Nota: PNG es un formato sin pérdida; usa WebP o JPEG para reducir peso con el deslizador.",
+        exif_stripped: "Sin EXIF",
+        btn_clear: "🗑️ Limpiar",
+        btn_dl_zip: "Descargar ZIP",
+        btn_dl_single: "Descargar",
+        msg_still_processing: "⏳ Espera a que terminen de procesarse las imágenes",
+        txt_title: "Estudio de Texto, Limpieza y Datos",
+        txt_sub: "Limpia textos copiados, extrae correos/URLs o formatea JSON al instante.",
+        txt_ph: "Pega aquí cualquier texto, artículo, lista desordenada o código JSON...",
+        stat_words: "Palabras:",
+        stat_chars: "Caracteres:",
+        stat_read: "Lectura:",
+        btn_clean: "Limpiar espacios",
+        btn_dedupe: "Sin duplicados",
+        btn_upper: "MAYÚSCULAS",
+        btn_lower: "minúsculas",
+        btn_emails: "Extraer Emails",
+        btn_urls: "Extraer Enlaces",
+        btn_clear_txt: "Vaciar",
+        btn_undo: "Deshacer",
+        btn_copy: "Copiar",
+        sec_title: "Bóveda de Contraseñas y Enlaces de Venta",
+        sec_sub: "Claves criptográficas seguras, enlaces directos de WhatsApp y parámetros UTM para campañas.",
+        pw_h: "1. Generador de Contraseñas",
+        pw_len: "Longitud:",
+        pw_sym: "Símbolos (!@#$)",
+        pw_amb: "Sin ambiguos (0O1l)",
+        pw_new: "Generar otra",
+        pw_bits: "bits de entropía",
+        pw_strong: "Muy fuerte",
+        pw_ultra: "Nivel militar",
+        wa_h: "2. Generador de Enlaces Directos de WhatsApp",
+        wa_phone_lbl: "Número con código de país (sin +)",
+        wa_msg_lbl: "Mensaje automático",
+        wa_msg_ph: "Hola, quiero más información...",
+        wa_res_lbl: "Tu enlace listo para redes o web:",
+        wa_test: "↗️ Probar",
+        utm_h: "3. Constructor de Enlaces UTM para Campañas",
+        utm_url_lbl: "URL de destino",
+        foc_title: "Modo Enfoque y Bloc de Notas",
+        foc_sub: "Trabaja sin distracciones. Tus notas se guardan automáticamente en tu dispositivo.",
+        timer_start: "▶ Iniciar",
+        timer_pause: "⏸ Pausar",
+        notes_lbl: "Bloc de notas rápido",
+        notes_ph: "Escribe tus ideas o pendientes aquí...",
+        notes_dl: "Exportar .txt",
+        pro_sub: "Desbloquea procesamiento por lotes en ZIP y elimina los espacios patrocinados.",
+        pro_f1: "Optimización de múltiples imágenes a la vez con descarga en .ZIP.",
+        pro_f2: "Interfaz 100% limpia sin bloques patrocinados.",
+        pro_f3: "Soporte prioritario y futuras herramientas locales.",
+        pro_buy: "Obtener Licencia ($4.99/mes)",
+        pro_portal: "⚙️ Gestionar suscripción",
+        close: "Cerrar",
+        lic_lbl: "¿Ya tienes una clave de licencia?",
+        lic_btn: "Activar",
+        lic_checking: "Verificando...",
+        lic_deact: "Desactivar en este dispositivo",
+        footer_txt: "Atajos de teclado: presiona 1, 2, 3 o 4 para cambiar de herramienta.",
+        leg_priv: "Política de Privacidad",
+        leg_terms: "Términos y Reembolsos",
+        leg_sup: "Soporte",
+        no_matches: "No se encontraron coincidencias",
+        err_img_read: "❌ No se pudo procesar la imagen (formato inválido o resolución excesiva)",
+        err_invalid_json: "❌ JSON inválido",
+        msg_timer_done: "⏰ ¡Tiempo cumplido!",
+        msg_copied: "✓ Copiado"
+      },
+      en: {
+        doc_title: "NexoBox — Private All-in-One Digital Toolkit",
+        doc_desc: "Batch-compress images, clean text, format JSON, generate secure passwords & WhatsApp/UTM links with zero cloud uploads. 100% private.",
+        privacy_badge: "Private · Local Processing",
+        install_app: "Install App",
+        go_pro: "Upgrade to PRO",
+        pro_active: "PRO Active",
+        nav_tools: "Tools",
+        aria_tools: "Tools",
+        aria_upload: "Upload images",
+        tab_img: "Image Optimizer",
+        tab_text: "Text & JSON Studio",
+        tab_sec: "Security & Links",
+        tab_focus: "Focus & Notes",
+        sponsor_title: "Ethical Sponsor Slot",
+        sponsor_desc: "Shown on free tier only. Zero trackers or intrusive pop-ups.",
+        img_title: "Image Optimizer & Converter",
+        img_sub: "Compress up to 85%, convert to WebP, and strip GPS/EXIF metadata locally with zero cloud uploads.",
+        img_drop_main: "Click, drop, or paste (Ctrl+V) images here",
+        img_drop_sub: "Free: 1 image at a time · PRO: ZIP batch export",
+        img_drop_sub_pro: "👑 PRO Active: Drop multiple images at once",
+        img_fmt_lbl: "Output format",
+        opt_webp: "WebP (Lightest for web)",
+        opt_jpeg: "JPEG (Universal)",
+        opt_png: "PNG (Lossless / Transparency)",
+        img_w_lbl: "Max width",
+        opt_orig: "Keep original size",
+        opt_1920: "1920 px (Full HD)",
+        opt_1280: "1280 px (Web / Blog)",
+        opt_800: "800 px (Social media)",
+        img_q_lbl: "Compression quality:",
+        png_hint: "Note: PNG is lossless; choose WebP or JPEG to reduce file size with the slider.",
+        exif_stripped: "EXIF Stripped",
+        btn_clear: "🗑️ Clear",
+        btn_dl_zip: "Download ZIP",
+        btn_dl_single: "Download",
+        msg_still_processing: "⏳ Please wait for images to finish processing",
+        txt_title: "Text, Cleanup & Data Studio",
+        txt_sub: "Clean messy text, extract emails/URLs, or format JSON instantly.",
+        txt_ph: "Paste any text, article, messy list, or JSON payload here...",
+        stat_words: "Words:",
+        stat_chars: "Chars:",
+        stat_read: "Read time:",
+        btn_clean: "Clean spaces",
+        btn_dedupe: "Remove dupes",
+        btn_upper: "UPPERCASE",
+        btn_lower: "lowercase",
+        btn_emails: "Extract Emails",
+        btn_urls: "Extract Links",
+        btn_clear_txt: "Clear",
+        btn_undo: "Undo",
+        btn_copy: "Copy",
+        sec_title: "Password Vault & Sales Links",
+        sec_sub: "Cryptographic passwords, direct WhatsApp links, and UTM campaign parameters.",
+        pw_h: "1. Password Generator",
+        pw_len: "Length:",
+        pw_sym: "Symbols (!@#$)",
+        pw_amb: "Avoid ambiguous (0O1l)",
+        pw_new: "Regenerate",
+        pw_bits: "bits of entropy",
+        pw_strong: "Strong",
+        pw_ultra: "Unbreakable",
+        wa_h: "2. Direct WhatsApp Link Builder",
+        wa_phone_lbl: "Phone with country code (no +)",
+        wa_msg_lbl: "Pre-filled message",
+        wa_msg_ph: "Hi, I would like more info...",
+        wa_res_lbl: "Ready-to-share link:",
+        wa_test: "↗️ Test",
+        utm_h: "3. Campaign UTM Link Builder",
+        utm_url_lbl: "Destination URL",
+        foc_title: "Focus Timer & Quick Notes",
+        foc_sub: "Work distraction-free. Notes auto-save locally in your browser.",
+        timer_start: "▶ Start",
+        timer_pause: "⏸ Pause",
+        notes_lbl: "Quick scratchpad",
+        notes_ph: "Write your ideas or to-dos here...",
+        notes_dl: "Export .txt",
+        pro_sub: "Unlock ZIP batch processing and remove sponsored blocks.",
+        pro_f1: "Optimize multiple images at once with .ZIP download.",
+        pro_f2: "100% clean interface with no sponsored slots.",
+        pro_f3: "Priority support and upcoming local tools.",
+        pro_buy: "Get License ($4.99/mo)",
+        pro_portal: "⚙️ Manage subscription",
+        close: "Close",
+        lic_lbl: "Have a license key?",
+        lic_btn: "Activate",
+        lic_checking: "Checking...",
+        lic_deact: "Deactivate on this device",
+        footer_txt: "Shortcuts: press 1, 2, 3, or 4 to switch tools.",
+        leg_priv: "Privacy Policy",
+        leg_terms: "Terms & Refunds",
+        leg_sup: "Support",
+        no_matches: "No matches found",
+        err_img_read: "❌ Could not process image (invalid format or oversized resolution)",
+        err_invalid_json: "❌ Invalid JSON",
+        msg_timer_done: "⏰ Time is up!",
+        msg_copied: "✓ Copied"
+      }
+    };
+
+    const urlParams = new URLSearchParams(location.search);
+    const urlLang = urlParams.get('lang');
+    let currentLang = (urlLang === 'es' || urlLang === 'en')
+      ? urlLang
+      : (localStorage.getItem('nexobox_lang') || (navigator.language.startsWith('es') ? 'es' : 'en'));
+
+    function t(key) { return translations[currentLang][key] || key; }
+
+    // --- 3. SISTEMA DE LICENCIAS PRO (CLOUDFLARE WORKER + POLAR.SH) ---
+    const LICENSE_STORAGE_KEY = 'nexobox_license_session';
+    let proSession = loadProSession();
+    let isPro = isSessionValid(proSession);
+
+    function loadProSession() {
+      try {
+        return JSON.parse(localStorage.getItem(LICENSE_STORAGE_KEY) || 'null');
+      } catch {
+        return null;
+      }
+    }
+
+    function isSessionValid(session) {
+      if (!session || !session.key || !session.verifiedAt) return false;
+      const sevenDays = 7 * 24 * 60 * 60 * 1000;
+      return (Date.now() - session.verifiedAt) < sevenDays;
+    }
+
+    function updateProUI() {
+      const btn = document.getElementById('proHeaderBtn');
+      const icon = document.getElementById('proHeaderIcon');
+      const label = document.getElementById('proHeaderText');
+      const sponsor = document.getElementById('sponsorBox');
+      const hint = document.getElementById('batchHint');
+      const purchaseActions = document.getElementById('proPurchaseActions');
+      const licGroup = document.getElementById('licenseInputGroup');
+      const activeBox = document.getElementById('proActiveBox');
+      const info = document.getElementById('proActiveInfo');
+
+      if (isPro) {
+        btn.classList.add('active-pro');
+        icon.textContent = '👑';
+        label.textContent = t('pro_active');
+        sponsor.style.display = 'none';
+        hint.textContent = t('img_drop_sub_pro');
+        purchaseActions.style.display = 'none';
+        licGroup.style.display = 'none';
+        activeBox.style.display = 'block';
+        info.textContent = `✓ ${proSession?.displayKey || 'NexoBox PRO'}`;
+      } else {
+        btn.classList.remove('active-pro');
+        icon.textContent = '⚡';
+        label.textContent = t('go_pro');
+        sponsor.style.display = 'block';
+        hint.textContent = t('img_drop_sub');
+        purchaseActions.style.display = 'flex';
+        licGroup.style.display = 'block';
+        activeBox.style.display = 'none';
+      }
+    }
+
+    async function activateLicense() {
+      const input = document.getElementById('licenseInput');
+      const btn = document.getElementById('activateLicBtn');
+      const key = input.value.trim();
+      if (!key) return;
+
+      btn.disabled = true;
+      btn.textContent = t('lic_checking');
+
+      try {
+        const res = await fetch(`${LICENSE_API_URL}/activate`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            key,
+            label: navigator.userAgentData?.platform || navigator.platform || 'NexoBox Web'
+          })
+        });
+        const data = await res.json();
+
+        if (res.ok && data.valid) {
+          proSession = {
+            key,
+            displayKey: data.display_key || key.slice(0, 8) + '****',
+            activationId: data.activation_id || null,
+            verifiedAt: Date.now()
+          };
+          localStorage.setItem(LICENSE_STORAGE_KEY, JSON.stringify(proSession));
+          isPro = true;
+          input.value = '';
+          updateProUI();
+          toggleModal(false);
+          showToast(currentLang === 'es' ? '👑 ¡NexoBox PRO activado!' : '👑 NexoBox PRO activated!');
+        } else {
+          showToast('❌ ' + (data.error || (currentLang === 'es' ? 'Licencia inválida o expirada' : 'Invalid or expired license')));
+        }
+      } catch {
+        showToast(currentLang === 'es' ? '⚠️ Error de red al validar' : '⚠️ Network error validating key');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = t('lic_btn');
+      }
+    }
+
+    async function silentlyRevalidateLicense() {
+      if (!proSession || !proSession.key || !navigator.onLine) return;
+      const twelveHours = 12 * 60 * 60 * 1000;
+      if (Date.now() - proSession.verifiedAt < twelveHours) return;
+
+      try {
+        const res = await fetch(`${LICENSE_API_URL}/validate`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            key: proSession.key,
+            activation_id: proSession.activationId
+          })
+        });
+        const data = await res.json();
+        if (res.ok && data.valid) {
+          proSession.verifiedAt = Date.now();
+          localStorage.setItem(LICENSE_STORAGE_KEY, JSON.stringify(proSession));
+          isPro = true;
+        } else if (res.status === 401 || res.status === 403 || res.status === 404 || data.valid === false) {
+          localStorage.removeItem(LICENSE_STORAGE_KEY);
+          proSession = null;
+          isPro = false;
+          updateProUI();
+        }
+      } catch {
+        // Periodo de gracia offline de 7 días
+      }
+    }
+
+    async function deactivateLicense() {
+      if (proSession?.key && proSession?.activationId && navigator.onLine) {
+        try {
+          await fetch(`${LICENSE_API_URL}/deactivate`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              key: proSession.key,
+              activation_id: proSession.activationId
+            })
+          });
+        } catch {}
+      }
+      localStorage.removeItem(LICENSE_STORAGE_KEY);
+      proSession = null;
+      isPro = false;
+      updateProUI();
+      toggleModal(false);
+      showToast(currentLang === 'es' ? 'Licencia desactivada en este dispositivo' : 'License deactivated on this device');
+    }
+
+    // --- 4. NAVEGACIÓN, MODALES, LEGAL, TOAST Y PWA ---
+    const navButtons = document.querySelectorAll('.nav-btn');
+    const panels = document.querySelectorAll('.panel');
+    const proModal = document.getElementById('proModal');
+    const legalModal = document.getElementById('legalModal');
+    let lastFocusedEl = null;
+
+    function switchTab(tabId) {
+      navButtons.forEach(b => {
+        const active = b.dataset.tab === tabId;
+        b.classList.toggle('active', active);
+        b.setAttribute('aria-selected', String(active));
+      });
+      panels.forEach(p => p.classList.toggle('active', p.id === tabId));
+    }
+
+    navButtons.forEach(btn => btn.addEventListener('click', () => switchTab(btn.dataset.tab)));
+    document.getElementById('langToggle').addEventListener('click', toggleLanguage);
+    document.getElementById('proHeaderBtn').addEventListener('click', () => toggleModal(true));
+
+    proModal.addEventListener('click', (e) => { if (e.target === proModal) toggleModal(false); });
+    legalModal.addEventListener('click', (e) => { if (e.target === legalModal) closeLegalModal(); });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (proModal.classList.contains('open')) return toggleModal(false);
+        if (legalModal.classList.contains('open')) return closeLegalModal();
+      }
+      if (e.ctrlKey || e.metaKey || e.altKey) return;
+      if (proModal.classList.contains('open') || legalModal.classList.contains('open')) return;
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+
+      const map = { '1': 'image-tool', '2': 'text-tool', '3': 'security-tool', '4': 'focus-tool' };
+      if (map[e.key]) switchTab(map[e.key]);
+    });
+
+    function toggleModal(open) {
+      if (open) {
+        lastFocusedEl = document.activeElement;
+        proModal.classList.add('open');
+        if (!isPro) setTimeout(() => document.getElementById('licenseInput').focus(), 50);
+      } else {
+        proModal.classList.remove('open');
+        if (lastFocusedEl) lastFocusedEl.focus();
+      }
+    }
+
+    function openLegal(type) {
+      lastFocusedEl = document.activeElement;
+      const title = document.getElementById('legalModalTitle');
+      const body = document.getElementById('legalModalBody');
+      const es = currentLang === 'es';
+
+      if (type === 'privacy') {
+        title.textContent = t('leg_priv');
+        body.innerHTML = es
+          ? `<p><strong>Procesamiento 100% Local:</strong> Tus imágenes, textos, contraseñas y notas en <strong>nexobox.win</strong> se procesan exclusivamente en la memoria de tu navegador y nunca se suben a servidores externos.</p><br><p><strong>Almacenamiento Local:</strong> Guardamos tus preferencias de idioma, notas rápidas y sesión de licencia en el <code>localStorage</code> de tu dispositivo. No usamos cookies publicitarias ni rastreadores.</p><br><p><strong>Datos de Licencia:</strong> Al activar NexoBox PRO, solo tu clave de licencia se verifica contra nuestra API en Cloudflare conectada a Polar.sh.</p>`
+          : `<p><strong>100% Local Processing:</strong> Your images, text, passwords, and notes on <strong>nexobox.win</strong> are processed exclusively inside your browser memory and never leave your device.</p><br><p><strong>Local Storage:</strong> Language preferences, quick notes, and PRO license status are stored locally in <code>localStorage</code>. We do not use advertising cookies or third-party trackers.</p><br><p><strong>License Verification:</strong> When activating NexoBox PRO, only your license key is sent to our Cloudflare API powered by Polar.sh.</p>`;
+      } else if (type === 'terms') {
+        title.textContent = t('leg_terms');
+        body.innerHTML = es
+          ? `<p><strong>Uso del Servicio:</strong> NexoBox (nexobox.win) se proporciona "tal cual". Eres responsable de los archivos, contraseñas y enlaces que generes o proceses.</p><br><p><strong>Facturación y Merchant of Record:</strong> Todos los pagos e impuestos internacionales (VAT/Sales Tax) son procesados por <strong>Polar.sh</strong> como Merchant of Record autorizado.</p><br><p><strong>Cancelación y Reembolsos:</strong> Puedes cancelar tu suscripción en cualquier momento desde el Portal del Cliente de Polar. Ofrecemos garantía de reembolso completo dentro de los 14 días posteriores a la compra escribiendo a <a href="mailto:${SUPPORT_EMAIL}" style="color:#a5b4fc;">${SUPPORT_EMAIL}</a>.</p>`
+          : `<p><strong>Terms of Use:</strong> NexoBox (nexobox.win) is provided "as is". You remain solely responsible for the files, passwords, and links you process.</p><br><p><strong>Billing & Merchant of Record:</strong> All payments and global sales taxes (VAT/GST) are handled by <strong>Polar.sh</strong> as the authorized Merchant of Record.</p><br><p><strong>Cancellations & Refunds:</strong> Cancel anytime via the Polar Customer Portal. We offer a 14-day full refund guarantee—just email <a href="mailto:${SUPPORT_EMAIL}" style="color:#a5b4fc;">${SUPPORT_EMAIL}</a>.</p>`;
+      } else {
+        title.textContent = t('leg_sup');
+        body.innerHTML = es
+          ? `<p>¿Necesitas ayuda con tu licencia PRO, facturación o tienes sugerencias?</p><br><p>Contáctanos en: <a href="mailto:${SUPPORT_EMAIL}" style="color:#a5b4fc;">${SUPPORT_EMAIL}</a></p>`
+          : `<p>Need help with your PRO license, billing, or have feedback?</p><br><p>Reach out at: <a href="mailto:${SUPPORT_EMAIL}" style="color:#a5b4fc;">${SUPPORT_EMAIL}</a></p>`;
+      }
+      legalModal.classList.add('open');
+    }
+
+    function closeLegalModal() {
+      legalModal.classList.remove('open');
+      if (lastFocusedEl) lastFocusedEl.focus();
+    }
+
+    let toastTimeout;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => toast.classList.remove('show'), 2600);
+    }
+
+    function copyText(text) {
+      if (!text || text === '--') return;
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => showToast(t('msg_copied'))).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.cssText = 'position:fixed;opacity:0;';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast(t('msg_copied')); } catch {}
+      document.body.removeChild(ta);
+    }
+    function copyElementValue(id) { copyText(document.getElementById(id).value); }
+
+    // PWA
+    let deferredPrompt;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      document.getElementById('installPwaBtn').style.display = 'inline-flex';
+    });
+    document.getElementById('installPwaBtn').addEventListener('click', () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      deferredPrompt.userChoice.then(() => {
+        deferredPrompt = null;
+        document.getElementById('installPwaBtn').style.display = 'none';
+      });
+    });
+
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      navigator.serviceWorker.register('/sw.js').catch(() => {});
+    }
+
+    // --- 5. OPTIMIZADOR DE IMÁGENES + EMPAQUETADOR ZIP NATIVO ---
+    const dropzone = document.getElementById('dropzone');
+    const imgInput = document.getElementById('imgInput');
+    const imgFormat = document.getElementById('imgFormat');
+    const imgWidth = document.getElementById('imgWidth');
+    const imgQuality = document.getElementById('imgQuality');
+    const imgList = document.getElementById('imgList');
+    const batchActions = document.getElementById('batchActions');
+    let imageQueue = [];
+    let renderGeneration = 0;
+    let renderDebounce = null;
+    let nextImgId = 1;
+
+    dropzone.addEventListener('click', () => imgInput.click());
+    dropzone.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); imgInput.click(); }
+    });
+    dropzone.addEventListener('dragover', (e) => { e.preventDefault(); dropzone.classList.add('dragover'); });
+    dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+    dropzone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropzone.classList.remove('dragover');
+      handleImages(e.dataTransfer.files);
+    });
+    imgInput.addEventListener('change', (e) => { handleImages(e.target.files); imgInput.value = ''; });
+    document.getElementById('clearImgsBtn').addEventListener('click', clearImages);
+    document.getElementById('downloadAllBtn').addEventListener('click', downloadBatch);
+
+    window.addEventListener('paste', (e) => {
+      const items = e.clipboardData?.items;
+      if (!items) return;
+      const files = [];
+      for (const item of items) {
+        if (item.type.startsWith('image/')) {
+          const f = item.getAsFile();
+          if (f) files.push(f);
+        }
+      }
+      if (files.length > 0) {
+        switchTab('image-tool');
+        handleImages(files);
+        showToast(currentLang === 'es' ? '📋 Imagen pegada' : '📋 Image pasted');
+      }
+    });
+
+    function syncQualityUI() {
+      const isPng = imgFormat.value === 'image/png';
+      imgQuality.disabled = isPng;
+      document.getElementById('pngQualityHint').style.display = isPng ? 'block' : 'none';
+      document.getElementById('qualityVal').textContent = isPng ? '100%' : imgQuality.value + '%';
+    }
+
+    [imgFormat, imgWidth, imgQuality].forEach(el => {
+      el.addEventListener('input', () => {
+        syncQualityUI();
+        if (imageQueue.length > 0) {
+          clearTimeout(renderDebounce);
+          renderDebounce = setTimeout(renderAllImages, 250);
+        }
+      });
+    });
+
+    function handleImages(fileList) {
+      const valid = Array.from(fileList).filter(f => f && f.type.startsWith('image/'));
+      if (!valid.length) return showToast(currentLang === 'es' ? 'Sube una imagen válida' : 'Upload a valid image');
+
+      if (!isPro) {
+        clearImages();
+        imageQueue = [{ id: nextImgId++, file: valid[0], url: null, blob: null, filename: '' }];
+        if (valid.length > 1) {
+          showToast(currentLang === 'es'
+            ? 'Modo gratuito: 1 imagen. ¡PRO permite lotes!'
+            : 'Free mode: 1 image. Upgrade to PRO for batch!');
+          setTimeout(() => toggleModal(true), 1200);
+        }
+        renderAllImages();
+      } else {
+        const availableSlots = MAX_PRO_BATCH - imageQueue.length;
+        if (availableSlots <= 0) {
+          return showToast(currentLang === 'es' ? `Límite de ${MAX_PRO_BATCH} imágenes en cola` : `Limit of ${MAX_PRO_BATCH} queued images`);
+        }
+        const toAdd = valid.slice(0, availableSlots);
+        const gen = renderGeneration;
+        toAdd.forEach(file => {
+          const item = { id: nextImgId++, file, url: null, blob: null, filename: '' };
+          imageQueue.push(item);
+          const card = createPlaceholderCard(item);
+          imgList.appendChild(card);
+          processSingleImage(item, card, gen);
+        });
+        updateBatchBar();
+      }
+    }
+
+    function createPlaceholderCard(item) {
+      const card = document.createElement('div');
+      card.className = 'img-card';
+      card.id = `img-card-${item.id}`;
+      card.innerHTML = `<div style="color:var(--text-muted); font-size:0.86re
