@@ -1,0 +1,8 @@
+name = "nexobox-license-api"
+main = "src/index.js"
+compatibility_date = "2026-01-01"
+
+[vars]
+ALLOWED_ORIGIN = "https://nexobox.win"
+POLAR_API_BASE = "https://sandbox-api.polar.sh"
+POLAR_ORGANIZATION_ID = "89bbe395-e8bd-44c6-9bb5-738fcfc7791f"
