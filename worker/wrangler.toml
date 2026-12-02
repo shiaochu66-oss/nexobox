@@ -1,8 +1,0 @@
-name = "nexobox-license-api"
-main = "src/index.js"
-compatibility_date = "2026-01-01"
-
-[vars]
-ALLOWED_ORIGIN = "https://nexobox.win"
-# Cambia a "https://sandbox-api.polar.sh" mientras haces pruebas
-POLAR_API_BASE = "https://api.polar.sh"
